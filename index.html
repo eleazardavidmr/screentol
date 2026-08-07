@@ -10,7 +10,14 @@
 <div id="app">
 
   <header id="toolbar">
-    <div class="tool-group">
+    <div class="brand" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7a2 2 0 0 1 2-2h2.2l.8-1.2a1 1 0 0 1 .83-.45h4.34a1 1 0 0 1 .83.45L15.8 5H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span>Markup</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="tool-group segmented">
       <button class="tool-btn" data-tool="select" title="Select / Move">
         <svg viewBox="0 0 24 24"><path d="M4 2l16 8-6.5 2.5L11 19z"/></svg>
       </button>
@@ -34,6 +41,8 @@
       </button>
     </div>
 
+    <div class="divider"></div>
+
     <div class="tool-group">
       <div id="swatches">
         <button class="swatch" data-color="#ff3b30" style="background:#ff3b30"></button>
@@ -41,32 +50,43 @@
         <button class="swatch" data-color="#34c759" style="background:#34c759"></button>
         <button class="swatch" data-color="#0a84ff" style="background:#0a84ff"></button>
         <button class="swatch" data-color="#111111" style="background:#111111"></button>
-        <button class="swatch" data-color="#ffffff" style="background:#ffffff;border:1px solid #999"></button>
+        <button class="swatch" data-color="#ffffff" style="background:#ffffff"></button>
       </div>
       <input type="color" id="customColor" value="#ff3b30" title="Custom color">
     </div>
+
+    <div class="divider"></div>
 
     <div class="tool-group">
       <label class="size-label" for="strokeWidth">Size</label>
       <input type="range" id="strokeWidth" min="2" max="24" value="4">
     </div>
 
-    <div class="tool-group">
-      <button id="undoBtn" class="action-btn" title="Undo (Ctrl+Z)">↶</button>
-      <button id="redoBtn" class="action-btn" title="Redo (Ctrl+Shift+Z)">↷</button>
-      <button id="deleteBtn" class="action-btn" title="Delete selected (Del)">🗑</button>
-      <button id="clearBtn" class="action-btn" title="Clear all">Clear</button>
+    <div class="divider"></div>
+
+    <div class="tool-group segmented">
+      <button id="undoBtn" class="action-btn" title="Undo (Ctrl+Z)">
+        <svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="redoBtn" class="action-btn" title="Redo (Ctrl+Shift+Z)">
+        <svg viewBox="0 0 24 24"><path d="M15 7l5 5-5 5M20 12H9a5 5 0 0 0 0 10h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="deleteBtn" class="action-btn" title="Delete selected (Del)">
+        <svg viewBox="0 0 24 24"><path d="M5 6h14M9 6V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V6m2 0v13.5A1.5 1.5 0 0 1 15.5 21h-7A1.5 1.5 0 0 1 7 19.5V6h10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="clearBtn" class="action-btn wide" title="Clear all">Clear</button>
     </div>
 
     <div class="tool-group push-right">
-      <button id="copyBtn" class="primary-btn" title="Copy edited image to clipboard">Copy Image</button>
       <button id="downloadBtn" class="secondary-btn" title="Download as PNG">Download</button>
+      <button id="copyBtn" class="primary-btn" title="Copy edited image to clipboard">Copy Image</button>
     </div>
   </header>
 
   <main id="workspace">
     <div id="dropzone">
       <div id="emptyState">
+        <svg id="emptyIcon" viewBox="0 0 48 48" width="44" height="44"><rect x="5" y="9" width="38" height="30" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="19" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 33l10-10 6 6 8-9 6 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <p><strong>Paste a screenshot</strong> (Ctrl+V) or <strong>drag &amp; drop</strong> an image here</p>
         <label id="fileLabel">
           or choose a file
