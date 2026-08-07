@@ -384,6 +384,7 @@
   // ---------- Mouse handlers ----------
   function onMouseDown(e) {
     if (!image) return;
+    if (e.preventDefault) e.preventDefault();
     const pos = getPos(e);
     const scale = canvasScale();
 
