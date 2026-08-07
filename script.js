@@ -695,6 +695,7 @@
   window.addEventListener('keydown', e => {
     const active = document.activeElement;
     if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) return;
+    if (document.body.dataset.mode === 'record') return;
 
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && e.shiftKey) {
       e.preventDefault(); redo(); return;
@@ -717,4 +718,25 @@
   });
 
   updateHistoryButtons();
+
+  // ---------- Mode switch ----------
+  const modeButtons = document.querySelectorAll('.mode-btn');
+  const screenshotControls = document.getElementById('screenshotControls');
+  const recordWorkspace = document.getElementById('recordWorkspace');
+
+  document.body.dataset.mode = 'screenshot';
+
+  modeButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.mode;
+      if (document.body.dataset.mode === mode) return;
+      modeButtons.forEach(b => b.classList.toggle('active', b === btn));
+      const isScreenshot = mode === 'screenshot';
+      screenshotControls.style.display = isScreenshot ? 'contents' : 'none';
+      dropzone.style.display = isScreenshot ? 'flex' : 'none';
+      recordWorkspace.style.display = isScreenshot ? 'none' : 'block';
+      document.body.dataset.mode = mode;
+      document.dispatchEvent(new CustomEvent('modechange', { detail: { mode } }));
+    });
+  });
 })();

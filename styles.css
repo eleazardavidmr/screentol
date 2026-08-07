@@ -384,3 +384,77 @@ html, body {
   .divider { display: none; }
   #toolbar { gap: 8px; }
 }
+
+/* Mode switch */
+.mode-btn {
+  height: 32px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease), transform 0.1s var(--ease);
+}
+.mode-btn:hover { background: var(--fill-hover); }
+.mode-btn:active { transform: scale(0.96); }
+.mode-btn.active {
+  background: var(--segment-thumb);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+}
+
+/* Screen recorder */
+.record-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--muted);
+  padding: 56px 64px;
+  background: var(--panel-solid);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+  min-width: 320px;
+}
+.record-panel[hidden] { display: none; }
+.record-panel p { margin: 0 0 18px; font-size: 15px; color: var(--text); }
+.record-panel p strong { font-weight: 600; }
+.record-icon { color: var(--muted); opacity: 0.7; margin-bottom: 16px; }
+
+.unsupported-hint { font-size: 13px !important; color: var(--muted) !important; margin-top: 4px !important; }
+
+.rec-live-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ff3b30;
+  margin-bottom: 16px;
+  animation: rec-pulse 1.4s ease-in-out infinite;
+}
+@keyframes rec-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+#recTimerBig {
+  font-variant-numeric: tabular-nums;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+#recordPreview {
+  max-width: min(70vw, 640px);
+  max-height: 50vh;
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  background: #000;
+  margin-bottom: 20px;
+}
+
+.record-actions { display: flex; gap: 10px; }
